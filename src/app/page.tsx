@@ -1,54 +1,47 @@
-export default function Home() {
+// app/page.tsx
+import { DottedSurface } from '@/components/ui/dotted-surface';
+import { FloatingHeader } from '@/components/ui/floating-header';
+import { Footer } from '@/components/ui/footer-section';
+import { cn } from '@/lib/utils';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { Button } from '@/components/ui/Button';
+import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/nextjs';
+import WebhookPlayground from '@/components/playground/playground';
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-zinc-50 to-zinc-100 dark:from-zinc-900 dark:to-black">
-      <main className="flex flex-col items-center justify-center gap-8 p-8 text-center max-w-2xl">
-        <div className="space-y-4">
-          <h1 className="text-5xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-6xl">
-            Welcome to <span className="text-blue-600 dark:text-blue-400">HakunaHook</span>
+    <div className="relative w-full flex flex-col">
+      <div className="px-4 pt-9">
+        <FloatingHeader />
+      </div>
+
+      <section className="relative flex flex-col items-center justify-center min-h-[calc(100vh-5rem)] text-center">
+        {/* <DottedSurface className="size-full" /> */}
+
+        <div className="relative z-10">
+          <div
+            aria-hidden="true"
+            className={cn(
+              'pointer-events-none absolute -top-10 left-1/2 size-full -translate-x-1/2 rounded-full',
+              'bg-[radial-gradient(ellipse_at_center,hsl(var(--foreground)/.1),transparent_50%)]',
+              'blur-[30px]',
+            )}
+          />
+          <h1 className="font-mono text-6xl font-bold mb-4 bg-gradient-to-br from-foreground to-foreground/50 bg-clip-text text-transparent">
+            Hakuna
           </h1>
-          <p className="text-xl text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto">
-            A production-ready Next.js application with optimized configuration, security headers, and modern best practices.
-          </p>
         </div>
+      </section>
 
-        <div className="flex flex-col sm:flex-row gap-4 mt-8">
-          <a
-            href="/api"
-            className="px-6 py-3 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors"
-          >
-            Get Started
-          </a>
-          <a
-            href="https://nextjs.org/docs"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-          >
-            Documentation
-          </a>
+      <section>
+        <div className="px-15 pt-9 h-[calc(100vh-5rem)]">
+          <WebhookPlayground />
         </div>
+      </section>
 
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 w-full">
-          <div className="p-6 rounded-lg bg-white dark:bg-zinc-800 shadow-sm">
-            <h3 className="font-semibold text-lg mb-2 text-zinc-900 dark:text-zinc-50">Optimized</h3>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              Pre-configured with performance and SEO optimizations
-            </p>
-          </div>
-          <div className="p-6 rounded-lg bg-white dark:bg-zinc-800 shadow-sm">
-            <h3 className="font-semibold text-lg mb-2 text-zinc-900 dark:text-zinc-50">Secure</h3>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              Built-in security headers and best practices
-            </p>
-          </div>
-          <div className="p-6 rounded-lg bg-white dark:bg-zinc-800 shadow-sm">
-            <h3 className="font-semibold text-lg mb-2 text-zinc-900 dark:text-zinc-50">Modern</h3>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              Latest Next.js, React, and TypeScript
-            </p>
-          </div>
-        </div>
-      </main>
+      <div className="mt-40">
+        <Footer />
+      </div>
     </div>
   );
 }
