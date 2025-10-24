@@ -9,6 +9,7 @@ import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/nextjs';
 import WebhookPlayground from '@/components/playground/playground';
 import { WebhookIntegrationDemo } from '@/components/features/webhook-integration-demo';
 import Image from 'next/image';
+import { CallToAction } from '@/components/ui/cta-3';
 
 export default function HomePage() {
   return (
@@ -18,14 +19,27 @@ export default function HomePage() {
         <FloatingHeader />
       </div>
       <section className="relative flex items-center justify-between min-h-[calc(100vh-5rem)] px-12">
-        <DottedSurface className="absolute inset-0" />
+        {/* <DottedSurface className="absolute inset-0" /> */}
 
         {/* Left side content */}
-        <div className="relative z-10 flex-1 md:translate-x-35 -translate-y-40">
-          <h1 className="font-mono text-6xl font-bold mb-4 bg-gradient-to-br from-foreground to-foreground/50 bg-clip-text text-transparent">
-            Hakuna
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-md">A reliable webhook event delivery platform</p>
+        <div className="relative z-30 flex-1 md:translate-x-1 -translate-y-15">
+          <div className="relative z-10 flex-1 flex flex-col items-center">
+            <div className="relative z-10 md:translate-x-10 -translate-y-0">
+              <Image
+                src="/hakuna (2).svg"
+                alt="Webhook illustration"
+                width={200}
+                height={200}
+                className="object-contain"
+              />
+              <p className="text-lg ml-1 text-muted-foreground">A reliable webhook event management platform</p>
+
+              {/* CTA Component */}
+              <div className="mt-5">
+                <CallToAction />
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Right side image */}
