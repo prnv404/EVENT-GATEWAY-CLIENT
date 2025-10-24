@@ -7,29 +7,36 @@ import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { Button } from '@/components/ui/Button';
 import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/nextjs';
 import WebhookPlayground from '@/components/playground/playground';
+import { WebhookIntegrationDemo } from '@/components/features/webhook-integration-demo';
+import Image from 'next/image';
 
 export default function HomePage() {
   return (
     <div className="relative w-full flex flex-col">
+      {/* <DottedSurface /> */}
       <div className="px-4 pt-9">
         <FloatingHeader />
       </div>
+      <section className="relative flex items-center justify-between min-h-[calc(100vh-5rem)] px-12">
+        <DottedSurface className="absolute inset-0" />
 
-      <section className="relative flex flex-col items-center justify-center min-h-[calc(100vh-5rem)] text-center">
-        {/* <DottedSurface className="size-full" /> */}
-
-        <div className="relative z-10">
-          <div
-            aria-hidden="true"
-            className={cn(
-              'pointer-events-none absolute -top-10 left-1/2 size-full -translate-x-1/2 rounded-full',
-              'bg-[radial-gradient(ellipse_at_center,hsl(var(--foreground)/.1),transparent_50%)]',
-              'blur-[30px]',
-            )}
-          />
+        {/* Left side content */}
+        <div className="relative z-10 flex-1 md:translate-x-35 -translate-y-40">
           <h1 className="font-mono text-6xl font-bold mb-4 bg-gradient-to-br from-foreground to-foreground/50 bg-clip-text text-transparent">
             Hakuna
           </h1>
+          <p className="text-lg text-muted-foreground max-w-md">A reliable webhook event delivery platform</p>
+        </div>
+
+        {/* Right side image */}
+        <div className="relative z-10 flex-1 flex justify-center">
+          <Image
+            src="/a-sleek--futuristic-vector-illustration-for-a-land.svg" // or .png
+            alt="Webhook illustration"
+            width={800}
+            height={600}
+            className="object-contain"
+          />
         </div>
       </section>
 
