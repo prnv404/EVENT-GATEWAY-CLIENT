@@ -1,12 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Copy, Trash2, Clock, Webhook, Circle, Code2, Check } from 'lucide-react';
+import { Copy, Trash2, Clock, Webhook, Circle, Code2, Check, Zap, Activity } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '../ui/Button';
+import { Button } from '../ui/Button'
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Separator } from '@/components/ui/separator';
 
 interface WebhookEvent {
   id: number;
@@ -209,32 +208,42 @@ export default function WebhookPlayground() {
   };
 
   return (
-    <div className="h-screen bg-background p-6 flex flex-col">
+    <div className="h-screen bg-background p-6 flex flex-col relative overflow-hidden">
+      {/* Subtle grid background */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.02)_1px,transparent_1px)] bg-[size:50px_50px] dark:bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)]"></div>
+
       {/* Header */}
-      <Card className="mb-4">
+      <Card className="relative z-10 mb-4 border-2 transition-all hover:shadow-lg">
         <CardHeader className="pb-4">
           <div className="flex items-center justify-between">
-            <div>
-              <CardTitle className="flex items-center gap-2 text-xl">
-                <Webhook className="w-5 h-5" />
-                Webhook Playground
-              </CardTitle>
-              <CardDescription className="text-xs mt-1">Test and inspect webhook payloads</CardDescription>
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-primary/10 rounded-lg border border-primary/20">
+                <Webhook className="w-6 h-6 text-primary" />
+              </div>
+              <div>
+                <CardTitle className="text-2xl font-bold tracking-tight flex items-center gap-2">
+                  Webhook Playground
+                  <Activity className="w-4 h-4 text-green-500 animate-pulse" />
+                </CardTitle>
+                <CardDescription className="text-xs mt-1">Test and inspect webhook payloads in real-time</CardDescription>
+              </div>
             </div>
-            <Badge variant="outline" className="text-sm">
+            <Badge variant="outline" className="text-sm font-mono">
               {events.length} events
             </Badge>
           </div>
         </CardHeader>
         <CardContent className="pt-0">
           <div className="flex gap-2">
-            <div className="flex-1 px-3 py-2 bg-muted rounded-md font-mono text-sm">{webhookUrl}</div>
-            <Button onClick={copyToClipboard} variant="outline" size="sm">
+            <div className="flex-1 px-3 py-2.5 bg-muted rounded-md font-mono text-sm border">
+              {webhookUrl}
+            </div>
+            <Button onClick={copyToClipboard} variant="outline" size="sm" className="font-mono">
               <Copy className="w-4 h-4 mr-2" />
               {copied ? 'Copied!' : 'Copy'}
             </Button>
             {events.length > 0 && (
-              <Button onClick={clearEvents} variant="destructive" size="sm">
+              <Button onClick={clearEvents} variant="destructive" size="sm" className="font-mono">
                 <Trash2 className="w-4 h-4 mr-2" />
                 Clear
               </Button>
@@ -244,51 +253,59 @@ export default function WebhookPlayground() {
       </Card>
 
       {/* Main Content - Split Panel */}
-      <div className="flex-1 flex gap-4 min-h-0">
+      <div className="relative z-10 flex-1 flex gap-4 min-h-0">
         {/* Left Panel - Events List */}
-        <Card className="w-72 flex flex-col">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm">Events</CardTitle>
+        <Card className="w-80 flex flex-col border-2 transition-all hover:shadow-lg">
+          <CardHeader className="pb-3 border-b">
+            <CardTitle className="text-sm font-bold flex items-center gap-2">
+              <span className="inline-block w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+              Events Log
+            </CardTitle>
           </CardHeader>
           <CardContent className="flex-1 p-0 min-h-0">
             <ScrollArea className="h-full">
               {events.length === 0 ? (
-                <div className="p-6 text-center">
-                  <div className="relative w-16 h-16 mx-auto mb-4">
+                <div className="p-8 text-center">
+                  <div className="relative w-20 h-20 mx-auto mb-4">
                     {/* Animated circles */}
                     <div className="absolute inset-0 rounded-full border-4 border-primary/20 animate-ping"></div>
                     <div className="absolute inset-0 rounded-full border-4 border-primary/40 animate-pulse"></div>
-                    <div className="absolute inset-0 bg-muted rounded-full flex items-center justify-center">
-                      <Webhook className="w-8 h-8 text-muted-foreground animate-pulse" />
+                    <div className="absolute inset-0 bg-muted rounded-full flex items-center justify-center border-2 border-border">
+                      <Webhook className="w-10 h-10 text-muted-foreground animate-pulse" />
                     </div>
                   </div>
-                  <p className="text-sm font-medium mb-1">Waiting for webhooks</p>
+                  <p className="text-sm font-semibold mb-1">Waiting for webhooks</p>
                   <p className="text-xs text-muted-foreground">Send a request to see it here</p>
                 </div>
               ) : (
-                <div className="divide-y">
-                  {events.map((event) => (
+                <div className="p-2 space-y-2">
+                  {events.map((event, index) => (
                     <div
                       key={event.id}
                       onClick={() => setSelectedEvent(event)}
-                      className={`p-3 cursor-pointer hover:bg-muted/50 transition-colors ${
-                        selectedEvent?.id === event.id ? 'bg-muted border-l-2 border-primary' : ''
+                      className={`p-3 cursor-pointer border-2 rounded-lg transition-all hover:shadow-md ${
+                        selectedEvent?.id === event.id
+                          ? 'bg-accent border-primary shadow-md scale-[1.02]'
+                          : 'bg-card border-border hover:border-primary/50'
                       }`}
+                      style={{ 
+                        animation: `fadeInUp 0.3s ease-out ${index * 50}ms both`
+                      }}
                     >
-                      <div className="flex items-center justify-between mb-1">
+                      <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
                           <Circle
                             className={`w-2 h-2 fill-current ${
                               event.method === 'POST'
-                                ? 'text-green-500'
+                                ? 'text-green-500 animate-pulse'
                                 : event.method === 'GET'
-                                  ? 'text-blue-500'
-                                  : 'text-gray-500'
+                                  ? 'text-blue-500 animate-pulse'
+                                  : 'text-orange-500 animate-pulse'
                             }`}
                           />
-                          <span className="font-medium text-xs truncate">{event.event}</span>
+                          <span className="font-semibold text-xs truncate">{event.event}</span>
                         </div>
-                        <Badge variant={getMethodVariant(event.method)} className="text-xs h-5">
+                        <Badge variant={getMethodVariant(event.method)} className="text-xs h-5 font-mono">
                           {event.method}
                         </Badge>
                       </div>
@@ -305,37 +322,39 @@ export default function WebhookPlayground() {
         </Card>
 
         {/* Right Panel - Event Details */}
-        <Card className="flex-1 flex flex-col">
+        <Card className="flex-1 flex flex-col border-2 transition-all hover:shadow-lg">
           {selectedEvent ? (
             <>
-              <CardHeader className="pb-3">
+              <CardHeader className="pb-3 border-b">
                 <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle className="flex items-center gap-2 text-lg">
-                      {selectedEvent.event}
-                      <Badge variant={getMethodVariant(selectedEvent.method)}>{selectedEvent.method}</Badge>
-                    </CardTitle>
-                    <CardDescription className="font-mono text-xs mt-1">{selectedEvent.path}</CardDescription>
+                  <div className="flex items-center gap-3">
+                    <h2 className="text-lg font-bold">{selectedEvent.event}</h2>
+                    <Badge variant={getMethodVariant(selectedEvent.method)} className="font-mono">
+                      {selectedEvent.method}
+                    </Badge>
                   </div>
-                  <div className="text-xs text-muted-foreground">{formatTimestamp(selectedEvent.timestamp)}</div>
+                  <div className="text-xs text-muted-foreground font-mono">
+                    {formatTimestamp(selectedEvent.timestamp)}
+                  </div>
                 </div>
+                <p className="text-xs text-muted-foreground font-mono mt-1">{selectedEvent.path}</p>
               </CardHeader>
-              <CardContent className="flex-1 min-h-0 pt-0">
+
+              <CardContent className="flex-1 min-h-0 pt-4">
                 <ScrollArea className="h-full pr-4">
                   {/* Headers Section */}
                   <div className="mb-6">
-                    <div className="flex items-center gap-2 mb-3">
-                      <div className="h-px flex-1 bg-border"></div>
-                      <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Headers</h3>
-                      <div className="h-px flex-1 bg-border"></div>
+                    <div className="flex items-center gap-3 mb-3 pb-2 border-b">
+                      <div className="w-1 h-4 bg-primary rounded-full"></div>
+                      <h3 className="text-xs font-bold uppercase tracking-wider">Headers</h3>
                     </div>
-                    <div className="space-y-2">
+                    <div className="space-y-1.5">
                       {Object.entries(selectedEvent.headers).map(([key, value]) => (
                         <div
                           key={key}
-                          className="grid grid-cols-3 gap-4 p-2 rounded-md hover:bg-muted/50 transition-colors"
+                          className="grid grid-cols-3 gap-4 p-2.5 bg-muted/50 border rounded-lg hover:bg-muted transition-colors"
                         >
-                          <div className="text-xs font-semibold text-foreground">{key}</div>
+                          <div className="text-xs font-semibold">{key}</div>
                           <div className="col-span-2 text-xs font-mono text-muted-foreground break-all">{value}</div>
                         </div>
                       ))}
@@ -345,20 +364,17 @@ export default function WebhookPlayground() {
                   {/* Query Parameters Section */}
                   {Object.keys(selectedEvent.query).length > 0 && (
                     <div className="mb-6">
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className="h-px flex-1 bg-border"></div>
-                        <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
-                          Query Parameters
-                        </h3>
-                        <div className="h-px flex-1 bg-border"></div>
+                      <div className="flex items-center gap-3 mb-3 pb-2 border-b">
+                        <div className="w-1 h-4 bg-primary rounded-full"></div>
+                        <h3 className="text-xs font-bold uppercase tracking-wider">Query Parameters</h3>
                       </div>
-                      <div className="space-y-2">
+                      <div className="space-y-1.5">
                         {Object.entries(selectedEvent.query).map(([key, value]) => (
                           <div
                             key={key}
-                            className="grid grid-cols-3 gap-4 p-2 rounded-md hover:bg-muted/50 transition-colors"
+                            className="grid grid-cols-3 gap-4 p-2.5 bg-muted/50 border rounded-lg hover:bg-muted transition-colors"
                           >
-                            <div className="text-xs font-semibold text-foreground">{key}</div>
+                            <div className="text-xs font-semibold">{key}</div>
                             <div className="col-span-2 text-xs font-mono text-muted-foreground break-all">{value}</div>
                           </div>
                         ))}
@@ -367,10 +383,10 @@ export default function WebhookPlayground() {
                   )}
 
                   {/* Body Section */}
-                  <div className="mb-4">
-                    <div className="flex items-center gap-2 mb-3">
-                      <div className="h-px flex-1 bg-border"></div>
-                      <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Body</h3>
+                  <div className="mb-6">
+                    <div className="flex items-center gap-3 mb-3 pb-2 border-b">
+                      <div className="w-1 h-4 bg-primary rounded-full"></div>
+                      <h3 className="text-xs font-bold uppercase tracking-wider">Request Body</h3>
                       {selectedEvent.body && (
                         <Button
                           onClick={() => {
@@ -380,22 +396,21 @@ export default function WebhookPlayground() {
                           }}
                           variant="ghost"
                           size="sm"
-                          className="h-6 px-2"
+                          className="ml-auto h-7 px-2 font-mono text-xs"
                         >
                           {copiedBody ? <Check className="w-3 h-3 mr-1" /> : <Copy className="w-3 h-3 mr-1" />}
-                          <span className="text-xs">Copy</span>
+                          {copiedBody ? 'Copied' : 'Copy'}
                         </Button>
                       )}
-                      <div className="h-px flex-1 bg-border"></div>
                     </div>
                     {selectedEvent.body ? (
-                      <div className="border rounded-md bg-muted/30">
+                      <div className="border-2 rounded-lg bg-muted/30 overflow-hidden">
                         <pre className="p-4 text-xs font-mono overflow-x-auto">
                           {JSON.stringify(selectedEvent.body, null, 2)}
                         </pre>
                       </div>
                     ) : (
-                      <div className="p-8 text-center text-sm text-muted-foreground border rounded-md bg-muted/30">
+                      <div className="p-8 text-center text-sm text-muted-foreground border-2 border-dashed rounded-lg bg-muted/30">
                         No body content
                       </div>
                     )}
@@ -404,19 +419,21 @@ export default function WebhookPlayground() {
                   {/* TypeScript Types Section */}
                   {selectedEvent.body && (
                     <div className="mb-4">
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className="h-px flex-1 bg-border"></div>
-                        <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
-                          TypeScript Interface
-                        </h3>
-                        <Button onClick={copyTypes} variant="ghost" size="sm" className="h-6 px-2">
+                      <div className="flex items-center gap-3 mb-3 pb-2 border-b">
+                        <div className="w-1 h-4 bg-primary rounded-full"></div>
+                        <h3 className="text-xs font-bold uppercase tracking-wider">TypeScript Interface</h3>
+                        <Button
+                          onClick={copyTypes}
+                          variant="ghost"
+                          size="sm"
+                          className="ml-auto h-7 px-2 font-mono text-xs"
+                        >
                           {copiedTypes ? <Check className="w-3 h-3 mr-1" /> : <Code2 className="w-3 h-3 mr-1" />}
-                          <span className="text-xs">Copy</span>
+                          {copiedTypes ? 'Copied' : 'Copy'}
                         </Button>
-                        <div className="h-px flex-1 bg-border"></div>
                       </div>
-                      <div className="border rounded-md bg-slate-950">
-                        <pre className="p-4 text-xs font-mono overflow-x-auto text-green-400">
+                      <div className="border-2 rounded-lg bg-slate-950 dark:bg-slate-900 overflow-hidden">
+                        <pre className="p-4 text-xs font-mono overflow-x-auto text-emerald-400">
                           {generateTypeScript(selectedEvent.body)}
                         </pre>
                       </div>
@@ -428,16 +445,29 @@ export default function WebhookPlayground() {
           ) : (
             <div className="flex-1 flex items-center justify-center">
               <div className="text-center">
-                <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Webhook className="w-10 h-10 text-muted-foreground" />
+                <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mx-auto mb-4 border-2">
+                  <Webhook className="w-12 h-12 text-muted-foreground" />
                 </div>
                 <p className="text-lg font-semibold mb-2">No Event Selected</p>
-                <p className="text-sm text-muted-foreground">Select an event from the left to view details</p>
+                <p className="text-sm text-muted-foreground">Select an event from the left panel to view details</p>
               </div>
             </div>
           )}
         </Card>
       </div>
+
+      <style jsx>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}</style>
     </div>
   );
 }
