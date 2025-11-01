@@ -10,6 +10,8 @@ import WebhookPlayground from '@/components/playground/playground';
 import { WebhookIntegrationDemo } from '@/components/features/webhook-integration-demo';
 import Image from 'next/image';
 import { CallToAction } from '@/components/ui/cta-3';
+import {  } from '@/components/ui/hero-195-1';
+
 
 export default function HomePage() {
   return (
@@ -18,6 +20,12 @@ export default function HomePage() {
       <div className="px-4 pt-9">
         <FloatingHeader />
       </div>
+
+            <section>
+        <div className="px-15 pt-9 h-[calc(100vh-5rem)]">
+          <WebhookPlayground />
+        </div>
+      </section>
       <section className="relative flex items-center justify-between min-h-[calc(100vh-5rem)] px-12">
         {/* <DottedSurface className="absolute inset-0" /> */}
 
@@ -54,9 +62,11 @@ export default function HomePage() {
         </div>
       </section>
 
+
+
       <section>
         <div className="px-15 pt-9 h-[calc(100vh-5rem)]">
-          <WebhookPlayground />
+          
         </div>
       </section>
 
