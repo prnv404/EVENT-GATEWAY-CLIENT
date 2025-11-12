@@ -15,15 +15,15 @@ export function AppTabs({ appId }: { appId: string }) {
       </TabsList>
 
       <TabsContent value="connections" className="space-y-4">
-        <ConnectionsList appId={appId} />
+        <ConnectionsList />
       </TabsContent>
 
       <TabsContent value="sources" className="space-y-4">
-        <SourcesList appId={appId} />
+        <SourcesList  />
       </TabsContent>
 
       <TabsContent value="destinations" className="space-y-4">
-        <DestinationsList appId={appId} />
+        <DestinationsList  />
       </TabsContent>
     </Tabs>
   );
