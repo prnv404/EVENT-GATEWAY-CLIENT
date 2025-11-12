@@ -1,5 +1,6 @@
 // Export all types from a central location
 export * from './graphql';
+export * from './dashboard';
 
 // Add other common types here
 export interface ApiResponse<T = any> {
