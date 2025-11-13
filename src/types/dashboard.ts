@@ -286,3 +286,22 @@ export interface UpdateConnectionInput {
   status?: ConnectionStatus;
   rules?: Partial<ConnectionRules>;
 }
+
+// Relay-style pagination types for connections
+export interface PageInfo {
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+  startCursor?: string;
+  endCursor?: string;
+}
+
+export interface ConnectionEdge {
+  node: Connection;
+  cursor: string;
+}
+
+export interface ConnectionPage {
+  edges: ConnectionEdge[];
+  pageInfo: PageInfo;
+  totalCount: number;
+}

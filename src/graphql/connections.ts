@@ -6,34 +6,58 @@ import { gql } from '@apollo/client';
  */
 
 export const GET_CONNECTIONS = gql`
-  query GetConnections($appId: Int!) {
-    connections(appId: $appId) {
-      id
-      app_id
-      source_id
-      destination_id
-      name
-      full_name
-      description
-      rules
-      createdAt
-      updatedAt
-      pausedAt
-      disabledAt
-      source {
-        id
-        name
-        type
-        url
-        uuid
+  query GetConnections(
+    $appId: Int!
+    $first: Int
+    $after: String
+    $last: Int
+    $before: String
+  ) {
+    connections(
+      appId: $appId
+      first: $first
+      after: $after
+      last: $last
+      before: $before
+    ) {
+      edges {
+        node {
+          id
+          app_id
+          source_id
+          destination_id
+          name
+          full_name
+          description
+          rules
+          createdAt
+          updatedAt
+          pausedAt
+          disabledAt
+          source {
+            id
+            name
+            type
+            url
+            uuid
+          }
+          destination {
+            id
+            name
+            type
+            url
+            uuid
+          }
+        }
+        cursor
       }
-      destination {
-        id
-        name
-        type
-        url
-        uuid
+      pageInfo {
+        hasNextPage
+        hasPreviousPage
+        startCursor
+        endCursor
       }
+      totalCount
     }
   }
 `;

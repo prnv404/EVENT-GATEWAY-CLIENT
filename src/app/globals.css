@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
+@variant dark (:is(.dark &));
 
 html {
   scroll-behavior: smooth;
@@ -400,15 +400,15 @@ html {
 }
 
 /* Dark theme (controlled by next-themes via `html.classList`) */
-.dark {
+:root.dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
+  --primary: oklch(96.838% 0.01067 190.41); 
+   --primary-foreground: oklch(0.145 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -426,8 +426,8 @@ html {
   --chart-5: oklch(0.645 0.246 16.439);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.75 0.19 250);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
@@ -436,7 +436,7 @@ html {
   --muted-2: hsl(0, 0%, 18%);
   --muted-2-foreground: hsl(240, 2%, 75%);
   --gradient-1: hsl(240 77% 25%);
-  --gradient-2: hsl(125 51% 53%);
+  --gradient-2: hsl(220 70% 60%);
   --gradient-3: hsl(318 58% 66%);
 }
 
@@ -448,7 +448,7 @@ html {
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: oklch(12.235% 0.04763 259.096);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -467,7 +467,7 @@ html {
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary: oklch(0.65 0.19 260);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
@@ -477,7 +477,7 @@ html {
   --muted-2: hsl(0 0% 90%);
   --muted-2-foreground: hsl(240 3.8% 46.1%);
   --gradient-1: hsl(227 81% 67%);
-  --gradient-2: hsl(125 51% 53%);
+  --gradient-2: hsl(220 70% 60%);
   --gradient-3: hsl(318 58% 66%);
   --font-sans: "Inter", sans-serif;
   --font-serif: "Roboto Serif", serif;
