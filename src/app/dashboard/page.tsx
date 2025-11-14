@@ -22,8 +22,6 @@ export default function DashboardPage() {
       {/* Overview Sections */}
       <DashboardOverview />
 
-      {/* Recent Activity */}
-      <RecentActivity />
     </div>
   );
 }
