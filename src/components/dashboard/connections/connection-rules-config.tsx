@@ -91,11 +91,11 @@ export function ConnectionRulesConfig({
         <Tabs defaultValue="retry" className="space-y-4">
           <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="retry">
-              <RotateCw className="mr-2 h-4 w-4" />
+              <RotateCw className="mr-2 h-4 w-4 cursor-pointer" />
               Retry
             </TabsTrigger>
             <TabsTrigger value="dlq">
-              <AlertTriangle className="mr-2 h-4 w-4" />
+              <AlertTriangle className="mr-2 h-4 w-4 cursor-pointer" />
               DLQ
             </TabsTrigger>
             <TabsTrigger value="transform">

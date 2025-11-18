@@ -11,6 +11,7 @@ export function AppSelector() {
   const { currentApp, appId } = useWorkspace();
   const [isOpen, setIsOpen] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [newAppName, setNewAppName] = useState('');
 
   const { data, refetch } = useQuery(GET_APPS);
@@ -19,6 +20,10 @@ export function AppSelector() {
       refetch();
       setIsCreating(false);
       setNewAppName('');
+      setIsSubmitting(false);
+    },
+    onError: () => {
+      setIsSubmitting(false);
     },
   });
 
@@ -33,8 +38,10 @@ export function AppSelector() {
 
   const handleCreateApp = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newAppName.trim()) return;
+    if (!newAppName.trim() || isSubmitting) return;
 
+    setIsSubmitting(true);
+    
     await createApp({
       variables: {
         app: {
@@ -115,15 +122,16 @@ export function AppSelector() {
                     onChange={(e) => setNewAppName(e.target.value)}
                     className="w-full rounded-md border bg-background px-3 py-2 text-sm"
                     autoFocus
+                    disabled={isSubmitting}
                   />
                   <div className="flex items-center space-x-2">
                     <Button
                       type="submit"
                       size="sm"
                       className="flex-1"
-                      disabled={!newAppName.trim()}
+                      disabled={!newAppName.trim() || isSubmitting}
                     >
-                      Create
+                      {isSubmitting ? 'Creating...' : 'Create'}
                     </Button>
                     <Button
                       type="button"
@@ -133,6 +141,7 @@ export function AppSelector() {
                         setIsCreating(false);
                         setNewAppName('');
                       }}
+                      disabled={isSubmitting}
                     >
                       Cancel
                     </Button>

@@ -65,12 +65,12 @@ const mockApps: App[] = [
 
 export function AppsList() {
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 cursor-pointer">
       {mockApps.map((app) => (
         <Link
           key={app.id}
           href={`/dashboard/apps/${app.id}`}
-          className="group rounded-lg border bg-card p-6 shadow-sm hover:shadow-md transition-shadow"
+          className="group rounded-lg border bg-card p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer"
         >
           <div className="space-y-4">
             <div>

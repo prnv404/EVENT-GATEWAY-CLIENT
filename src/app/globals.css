@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @variant dark (:is(.dark &));
 
@@ -44,7 +44,7 @@ html {
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --animate-border-beam: border-beam calc(var(--duration)*1s) infinite linear;
+  --animate-border-beam: border-beam calc(var(--duration) * 1s) infinite linear;
   --color-destructive-foreground: var(--destructive-foreground);
   --color-muted-2: var(--muted-2);
   --color-muted-2-foreground: var(--muted-2-foreground);
@@ -70,14 +70,13 @@ html {
   --animate-marquee: marquee 25s linear infinite;
   --animate-slide-to-right: slide-to-right 3s linear infinite;
   --animate-slide-to-top: slide-to-top 3s linear infinite;
-  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite
-    alternate;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
   --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
   --animate-shine: shine var(--duration) infinite linear;
   --font-serif: var(--font-serif);
   --font-cursive: var(--font-cursive);
-  --font-playfair: "Playfair Display", serif;
-  --font-caveat: "Caveat", cursive;
+  --font-playfair: 'Playfair Display', serif;
+  --font-caveat: 'Caveat', cursive;
   --color-gradient-3: var(----gradient-3);
   --color-gradient-2: var(----gradient-2);
   --color-gradient-1: var(----gradient-1);
@@ -89,312 +88,312 @@ html {
     }
   }
   @keyframes border-beam {
-  100% {
-    offset-distance: 100%;
+    100% {
+      offset-distance: 100%;
     }
   }
   @keyframes accordion-down {
-  from {
-    height: 0;
+    from {
+      height: 0;
     }
-  to {
-    height: var(--radix-accordion-content-height);
+    to {
+      height: var(--radix-accordion-content-height);
     }
   }
   @keyframes accordion-up {
-  from {
-    height: var(--radix-accordion-content-height);
+    from {
+      height: var(--radix-accordion-content-height);
     }
-  to {
-    height: 0;
+    to {
+      height: 0;
     }
   }
   @keyframes fade-in-out {
-  0% {
-    opacity: 0;
+    0% {
+      opacity: 0;
     }
-  20% {
-    opacity: 1;
+    20% {
+      opacity: 1;
     }
-  80% {
-    opacity: 1;
+    80% {
+      opacity: 1;
     }
-  100% {
-    opacity: 0;
+    100% {
+      opacity: 0;
     }
   }
   @keyframes progress {
-  from {
-    width: "0%";
+    from {
+      width: '0%';
     }
-  to {
-    width: "100%";
+    to {
+      width: '100%';
     }
   }
   @keyframes infiniteSlider {
-  0% {
-    transform: "translateX(0)";
+    0% {
+      transform: 'translateX(0)';
     }
-  100% {
-    transform: "translateX(calc(-250px * 5))";
+    100% {
+      transform: 'translateX(calc(-250px * 5))';
     }
   }
   @keyframes infiniteSliderReverse {
-  0% {
-    transform: "translateX(calc(-250px * 5))";
+    0% {
+      transform: 'translateX(calc(-250px * 5))';
     }
-  100% {
-    transform: "translateX(0)";
+    100% {
+      transform: 'translateX(0)';
     }
   }
   @keyframes fade-in-scale {
-  0% {
-    opacity: 0;
-    transform: scale(0.95);
+    0% {
+      opacity: 0;
+      transform: scale(0.95);
     }
-  100% {
-    opacity: 1;
-    transform: scale(1);
+    100% {
+      opacity: 1;
+      transform: scale(1);
     }
   }
   @keyframes transform1 {
-  0%,
+    0%,
     25%,
     100% {
-    width: 100%;
-    padding-bottom: 120%;
+      width: 100%;
+      padding-bottom: 120%;
     }
-  33.33%,
+    33.33%,
     58.33% {
-    width: 0%;
-    padding-bottom: 0%;
+      width: 0%;
+      padding-bottom: 0%;
     }
-  66.66%,
+    66.66%,
     91.66% {
-    width: 90%;
-    padding-bottom: 100%;
+      width: 90%;
+      padding-bottom: 100%;
     }
   }
   @keyframes transform2 {
-  0%,
+    0%,
     25%,
     100% {
-    width: 65%;
-    padding-bottom: 65%;
+      width: 65%;
+      padding-bottom: 65%;
     }
-  33.33%,
+    33.33%,
     58.33% {
-    width: 95%;
-    padding-bottom: 114%;
+      width: 95%;
+      padding-bottom: 114%;
     }
-  66.66%,
+    66.66%,
     91.66% {
-    width: 52%;
-    padding-bottom: 52%;
+      width: 52%;
+      padding-bottom: 52%;
     }
   }
   @keyframes transform3 {
-  0%,
+    0%,
     25%,
     100% {
-    width: 78%;
-    padding-bottom: 100%;
+      width: 78%;
+      padding-bottom: 100%;
     }
-  33.33%,
+    33.33%,
     58.33% {
-    width: 78%;
-    padding-bottom: 94%;
+      width: 78%;
+      padding-bottom: 94%;
     }
-  66.66%,
+    66.66%,
     91.66% {
-    width: 95%;
-    padding-bottom: 76%;
+      width: 95%;
+      padding-bottom: 76%;
     }
   }
   @keyframes transform4 {
-  0%,
+    0%,
     25%,
     66.66%,
     91.66%,
     100% {
-    width: 0%;
-    padding-bottom: 0%;
+      width: 0%;
+      padding-bottom: 0%;
     }
-  33.33%,
+    33.33%,
     58.33% {
-    width: 65%;
-    padding-bottom: 46%;
+      width: 65%;
+      padding-bottom: 46%;
     }
   }
   @keyframes image1 {
-  0%,
+    0%,
     25%,
     100% {
-    opacity: 1;
+      opacity: 1;
     }
-  33.33%,
+    33.33%,
     58.33%,
     66.66%,
     91.66% {
-    opacity: 0;
+      opacity: 0;
     }
   }
   @keyframes image2 {
-  0%,
+    0%,
     25%,
     33.33%,
     58.33%,
     100% {
-    opacity: 0;
+      opacity: 0;
     }
-  66.66%,
+    66.66%,
     91.66% {
-    opacity: 1;
+      opacity: 1;
     }
   }
   @keyframes image3 {
-  0%,
+    0%,
     25%,
     66.66%,
     91.66%,
     100% {
-    opacity: 0;
+      opacity: 0;
     }
-  33.33%,
+    33.33%,
     58.33% {
-    opacity: 1;
+      opacity: 1;
     }
   }
   @keyframes gradient-spin {
-  0% {
-    transform: translateX(-50%) translateY(-50%) rotate(0deg);
+    0% {
+      transform: translateX(-50%) translateY(-50%) rotate(0deg);
     }
-  100% {
-    transform: translateX(-50%) translateY(-50%) rotate(360deg);
+    100% {
+      transform: translateX(-50%) translateY(-50%) rotate(360deg);
     }
   }
   @keyframes shadow-ping {
-  0% {
-    boxshadow: 0 0 0 0px theme("colors.neutral.100");
+    0% {
+      boxshadow: 0 0 0 0px theme('colors.neutral.100');
     }
-  50% {
-    boxshadow: 0 0 0 12px theme("colors.neutral.300");
+    50% {
+      boxshadow: 0 0 0 12px theme('colors.neutral.300');
     }
-  100% {
-    boxshadow: 0 0 0 12px transparent;
+    100% {
+      boxshadow: 0 0 0 12px transparent;
     }
   }
   @keyframes show-text {
-  0%,
+    0%,
     14.28% {
-    opacity: 0;
+      opacity: 0;
     }
-  17%,
+    17%,
     26% {
-    opacity: 1;
+      opacity: 1;
     }
-  28.58%,
+    28.58%,
     100% {
-    opacity: 0;
+      opacity: 0;
     }
   }
   @keyframes flip-btn {
-  to {
-    transform: rotate(360deg);
+    to {
+      transform: rotate(360deg);
     }
   }
   @keyframes rotate-btn {
-  to {
-    transform: rotate(90deg);
+    to {
+      transform: rotate(90deg);
     }
   }
   @keyframes slide-to-right {
-  0% {
-    opacity: 0;
-    left: 0;
+    0% {
+      opacity: 0;
+      left: 0;
     }
-  50% {
-    opacity: 1;
+    50% {
+      opacity: 1;
     }
-  100% {
-    opacity: 0;
-    left: 80%;
+    100% {
+      opacity: 0;
+      left: 80%;
     }
   }
   @keyframes slide-to-top {
-  0% {
-    opacity: 0;
-    bottom: 0;
+    0% {
+      opacity: 0;
+      bottom: 0;
     }
-  50% {
-    opacity: 1;
+    50% {
+      opacity: 1;
     }
-  100% {
-    opacity: 0;
-    bottom: 80%;
+    100% {
+      opacity: 0;
+      bottom: 80%;
     }
   }
   @keyframes light-to-right {
-  0% {
-    transform: translate(0%);
-    opacity: 0;
+    0% {
+      transform: translate(0%);
+      opacity: 0;
     }
-  50% {
-    opacity: 1;
+    50% {
+      opacity: 1;
     }
-  100% {
-    transform: translate(100%);
-    opacity: 0;
+    100% {
+      transform: translate(100%);
+      opacity: 0;
     }
   }
   @keyframes marquee {
-  0% {
-    transform: translateX(0%);
+    0% {
+      transform: translateX(0%);
     }
-  100% {
-    transform: translateX(-100%);
+    100% {
+      transform: translateX(-100%);
     }
   }
   @keyframes fade-in {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
     }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
+    100% {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
   @keyframes shimmer-slide {
-  to {
-    transform: translate(calc(100cqw - 100%), 0);
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
     }
   }
   @keyframes spin-around {
-  0% {
-    transform: translateZ(0) rotate(0);
+    0% {
+      transform: translateZ(0) rotate(0);
     }
-  15%,
+    15%,
     35% {
-    transform: translateZ(0) rotate(90deg);
+      transform: translateZ(0) rotate(90deg);
     }
-  65%,
+    65%,
     85% {
-    transform: translateZ(0) rotate(270deg);
+      transform: translateZ(0) rotate(270deg);
     }
-  100% {
-    transform: translateZ(0) rotate(360deg);
+    100% {
+      transform: translateZ(0) rotate(360deg);
     }
   }
   @keyframes shine {
-  0% {
-    background-position: 0% 0%;
+    0% {
+      background-position: 0% 0%;
     }
-  50% {
-    background-position: 100% 100%;
+    50% {
+      background-position: 100% 100%;
     }
-  to {
-    background-position: 0% 0%;
+    to {
+      background-position: 0% 0%;
     }
   }
 }
@@ -407,8 +406,8 @@ html {
   --card-foreground: oklch(66.891% 0.01669 17.328);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(96.039% 0.0011 202.592); 
-   --primary-foreground: oklch(0.145 0 0);
+  --primary: oklch(96.039% 0.0011 202.592);
+  --primary-foreground: oklch(0.145 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -479,10 +478,10 @@ html {
   --gradient-1: hsl(227 81% 67%);
   --gradient-2: hsl(220 70% 60%);
   --gradient-3: hsl(318 58% 66%);
-  --font-sans: "Inter", sans-serif;
-  --font-serif: "Roboto Serif", serif;
-  --font-mono: "Roboto Mono", monospace;
-  --font-cursive: "Caveat", cursive;
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Roboto Serif', serif;
+  --font-mono: 'Roboto Mono', monospace;
+  --font-cursive: 'Caveat', cursive;
 }
 
 @layer base {
@@ -492,4 +491,11 @@ html {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Grid pattern background */
+.bg-grid-white\/\[0\.02\] {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
 }

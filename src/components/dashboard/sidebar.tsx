@@ -11,6 +11,9 @@ import {
   Webhook,
   Globe,
   Activity,
+  Merge,
+  SquareMousePointer,
+  Zap
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -21,6 +24,11 @@ const navigation = [
     name: 'Overview',
     href: '/dashboard',
     icon: LayoutDashboard,
+  },
+  {
+    name:"Playground",
+    href:"/dashboard/playground",
+    icon:Zap
   },
   {
     name: 'Connections',
@@ -38,10 +46,21 @@ const navigation = [
     icon: Globe,
   },
   {
+    name: "Transforms",
+    href:"/dashboard/transforms",
+    icon:Merge
+  },
+  {
+    name:"Requests",
+    href:"/dashboard/requests",
+    icon:SquareMousePointer
+  },
+  {
     name: 'Events',
     href: '/dashboard/events',
     icon: Activity,
   },
+
   {
     name: 'Settings',
     href: '/dashboard/settings',
@@ -60,7 +79,7 @@ export function DashboardSidebar() {
           <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
             <Workflow className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="text-xl font-bold">HakunaHook</span>
+          <span className="text-xl font-bold">EVENT GATEWAY</span>
         </Link>
       </div>
 
@@ -131,7 +150,31 @@ export function DashboardSidebar() {
             </Link>
           </Button>
         </div>
+        {/* Usage Box */}
+<div className="mt-4 rounded-lg border bg-muted/30 p-4">
+  <p className="text-sm font-medium text-muted-foreground">
+    Included events
+  </p>
+
+  {/* Progress bar */}
+  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted">
+    <div
+      className="h-full bg-primary"
+      style={{ width: `0%` }} // <-- replace with dynamic percentage
+    />
+  </div>
+
+  <p className="mt-2 text-xs text-muted-foreground">
+    0 / 10,000 events used
+  </p>
+
+  <Button className="mt-3 w-full" size="sm" variant="secondary">
+    Upgrade plan
+  </Button>
+</div>
+
       </ScrollArea>
     </div>
+
   );
 }

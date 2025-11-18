@@ -390,45 +390,6 @@ export default function WebhookPlayground() {
 
               <CardContent className="flex-1 min-h-0 pt-4">
                 <ScrollArea className="h-full pr-4">
-                  {/* Headers Section */}
-                  <div className="mb-6">
-                    <div className="flex items-center gap-3 mb-3 pb-2 border-b">
-                      <div className="w-1 h-4 bg-primary rounded-full"></div>
-                      <h3 className="text-xs font-bold uppercase tracking-wider">Headers</h3>
-                    </div>
-                    <div className="space-y-1.5">
-                      {Object.entries(selectedEvent.headers || {}).map(([key, value]) => (
-                        <div
-                          key={key}
-                          className="grid grid-cols-3 gap-4 p-2.5 bg-muted/50 border rounded-lg hover:bg-muted transition-colors"
-                        >
-                          <div className="text-xs font-semibold">{key}</div>
-                          <div className="col-span-2 text-xs font-mono text-muted-foreground break-all">{value}</div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Query Parameters Section */}
-                  {selectedEvent.query && Object.keys(selectedEvent.query).length > 0 && (
-                    <div className="mb-6">
-                      <div className="flex items-center gap-3 mb-3 pb-2 border-b">
-                        <div className="w-1 h-4 bg-primary rounded-full"></div>
-                        <h3 className="text-xs font-bold uppercase tracking-wider">Query Parameters</h3>
-                      </div>
-                      <div className="space-y-1.5">
-                        {Object.entries(selectedEvent.query).map(([key, value]) => (
-                          <div
-                            key={key}
-                            className="grid grid-cols-3 gap-4 p-2.5 bg-muted/50 border rounded-lg hover:bg-muted transition-colors"
-                          >
-                            <div className="text-xs font-semibold">{key}</div>
-                            <div className="col-span-2 text-xs font-mono text-muted-foreground break-all">{value}</div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
 
                   {/* Body Section */}
                   <div className="mb-6">
@@ -487,6 +448,47 @@ export default function WebhookPlayground() {
                       </div>
                     </div>
                   )}
+                  {/* Headers Section */}
+                  <div className="mb-6">
+                    <div className="flex items-center gap-3 mb-3 pb-2 border-b">
+                      <div className="w-1 h-4 bg-primary rounded-full"></div>
+                      <h3 className="text-xs font-bold uppercase tracking-wider">Headers</h3>
+                    </div>
+                    <div className="space-y-1.5">
+                      {Object.entries(selectedEvent.headers || {}).map(([key, value]) => (
+                        <div
+                          key={key}
+                          className="grid grid-cols-3 gap-4 p-2.5 bg-muted/50 border rounded-lg hover:bg-muted transition-colors"
+                        >
+                          <div className="text-xs font-semibold">{key}</div>
+                          <div className="col-span-2 text-xs font-mono text-muted-foreground break-all">{value}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Query Parameters Section */}
+                  {selectedEvent.query && Object.keys(selectedEvent.query).length > 0 && (
+                    <div className="mb-6">
+                      <div className="flex items-center gap-3 mb-3 pb-2 border-b">
+                        <div className="w-1 h-4 bg-primary rounded-full"></div>
+                        <h3 className="text-xs font-bold uppercase tracking-wider">Query Parameters</h3>
+                      </div>
+                      <div className="space-y-1.5">
+                        {Object.entries(selectedEvent.query).map(([key, value]) => (
+                          <div
+                            key={key}
+                            className="grid grid-cols-3 gap-4 p-2.5 bg-muted/50 border rounded-lg hover:bg-muted transition-colors"
+                          >
+                            <div className="text-xs font-semibold">{key}</div>
+                            <div className="col-span-2 text-xs font-mono text-muted-foreground break-all">{value}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  
                 </ScrollArea>
               </CardContent>
             </>
